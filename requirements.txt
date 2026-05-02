@@ -1,0 +1,23 @@
+# ResourceFinder 依赖
+
+# 网络请求
+httpx==0.28.1
+
+# HTML 解析
+beautifulsoup4==4.12.3
+
+# CLI / 日志美化
+rich==13.9.4
+
+# 配置管理
+pyyaml==6.0.2
+
+# MCP SDK
+mcp>=1.0.0
+
+# SSE 模式依赖
+uvicorn>=0.30.0
+starlette>=0.38.0
+
+# 异步
+anyio>=4.0.0

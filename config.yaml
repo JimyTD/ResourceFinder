@@ -1,0 +1,60 @@
+# ResourceFinder 主配置文件
+
+# 下载工具配置
+download:
+  backend: "thunder"       # thunder / qbittorrent / aria2
+
+  thunder:
+    exe_path: "D:\\Thunder\\Program\\Thunder.exe"
+
+  qbittorrent:
+    url: "http://localhost:8080"
+    username: "admin"
+    password: "123456"
+    save_path: ""
+
+  aria2:
+    rpc_url: "http://localhost:6800/jsonrpc"
+    secret: ""
+
+# 搜索配置
+search:
+  timeout: 15          # 每个搜索源超时(秒)
+  max_concurrent: 5    # 最大并发搜索数
+  max_results_per_source: 20
+
+# 过滤默认值（详细规则在各模式的 data/filter_rules.yaml 中）
+filter:
+  min_seeders: 1
+  min_size_mb: 50
+  max_size_gb: 0       # 0 表示不限制
+  preferred_formats:
+    - ".mkv"
+    - ".mp4"
+    - ".avi"
+    - ".rmvb"
+
+# Jackett 配置（可选，需自行部署）
+jackett:
+  enabled: false
+  url: "http://localhost:9117"
+  api_key: ""          # 也可通过环境变量 JACKETT_API_KEY 设置
+
+# 搜索引擎 API 配置（补充源，固定源结果不够时自动触发全网搜索）
+web_search:
+  enabled: false
+  provider: "serpapi"    # serpapi / bing
+  api_key: ""            # 也可通过环境变量 WEB_SEARCH_API_KEY 设置
+
+# 代理配置（可选）
+proxy:
+  enabled: false
+  http: ""
+  https: ""
+
+# LLM 配置（Web 应用模式使用）
+llm:
+  provider: "openai"   # openai / deepseek / qwen 等
+  base_url: ""         # 也可通过环境变量 LLM_BASE_URL 设置
+  api_key: ""          # 也可通过环境变量 LLM_API_KEY 设置
+  model: "gpt-4o-mini"

@@ -1,0 +1,90 @@
+# 过滤规则库（MCP Server 本地）
+# 此文件会随着使用和反馈不断丰富，请勿随意删除
+
+# 文件名排除关键词：命中的资源会被直接过滤
+filename_exclude:
+  - pattern: "TS"
+    reason: "枪版画质差"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "TC"
+    reason: "枪版画质差"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "CAM"
+    reason: "摄录版"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "HDCAM"
+    reason: "高清摄录版"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "SCR"
+    reason: "抢先版"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "DVDSCR"
+    reason: "DVD 抢先版"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "Sample"
+    reason: "样片"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "Trailer"
+    reason: "预告片"
+    added_at: "2026-04-26"
+    added_by: default
+  - pattern: "Teaser"
+    reason: "先行版预告"
+    added_at: "2026-04-26"
+    added_by: default
+
+# 偏好关键词：命中时提升评分
+prefer_keywords:
+  - pattern: "REMUX"
+    weight_boost: 1.5
+    reason: "无损原盘质量最好"
+  - pattern: "BluRay"
+    weight_boost: 1.2
+    reason: "蓝光源"
+
+# 资源类型特定规则
+resource_rules:
+  movie:
+    min_size_gb: 1.0
+    max_size_gb: 80.0
+    min_seeders: 3
+  tv_episode:
+    min_size_mb: 200
+    max_size_gb: 5.0
+    min_seeders: 2
+  software:
+    min_size_mb: 10
+    max_size_gb: 20.0
+    min_seeders: 1
+  game:
+    min_size_gb: 0.5
+    max_size_gb: 200.0
+    min_seeders: 2
+  other:
+    min_size_mb: 1
+    max_size_gb: 0
+    min_seeders: 1
+
+# 搜索源可信度（0~1）
+source_trust:
+  apibay: 0.85
+  magnetdog: 0.8
+  btdigg: 0.7
+  jackett: 0.9
+  web_search: 0.5
+
+# 评分权重
+scoring_weights:
+  seeders: 0.25
+  download_speed: 0.15
+  file_quality: 0.25
+  source_trust: 0.15
+  size_reasonability: 0.10
+  format_preference: 0.10
